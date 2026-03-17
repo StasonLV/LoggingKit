@@ -32,3 +32,13 @@ public enum Log {
         Logger(subsystem: subsystem, category: category.categoryName)
     }
 }
+
+/// Возвращает строковое представление любого типа, реализующего `CustomStringConvertible`.
+/// Используется для удобной интерполяции в сообщениях `Logger`:
+///
+/// ```swift
+/// log.debug("scene phase: \(describe(scenePhase), privacy: .public)")
+/// ```
+public func describe(_ value: some CustomStringConvertible) -> String {
+    String(describing: value)
+}
